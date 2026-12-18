@@ -1,0 +1,26 @@
+[project]
+name = "logos-providers"
+version = "0.1.0"
+description = "Adaptadores de IA (OpenAI, Gemini, Anthropic, Claude Code CLI) para Logos"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2", "pyyaml>=6", "python-dotenv>=1"]
+
+[project.optional-dependencies]
+openai = ["openai>=3.69"]
+gemini = ["google-genai>=1.0"]
+anthropic = ["anthropic>=2.21"]
+all = ["openai>=3.69", "google-genai>=1.0", "anthropic>=2.21"]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["logos_providers"]
+
+[tool.setuptools.package-data]
+logos_providers = ["prices.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

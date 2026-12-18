@@ -1,0 +1,109 @@
+{
+ "topic": "Did Jesus rise? Test debate",
+ "summary": "Two speakers discuss the historical evidence for the resurrection.",
+ "speakers": [
+  {
+   "speaker_id": "S1",
+   "display_name": "Speaker 1",
+   "worldview_tags": [
+    "christianity"
+   ],
+   "thesis": "The empty tomb is best explained by the resurrection.",
+   "key_arguments": [
+    {
+     "claim": "The appearances are attested early",
+     "support": "1 Corinthians 15",
+     "quote": "Paul quotes a very early creed",
+     "t_start": 12.0,
+     "t_end": 30.5
+    }
+   ],
+   "evidence": [
+    {
+     "type": "history",
+     "description": "The creed in 1 Cor 15",
+     "t": 14.0
+    }
+   ],
+   "tactics": [
+    {
+     "name": "Strategic concession",
+     "description": "Grants a minor point",
+     "quote": "",
+     "t": 40.0
+    }
+   ],
+   "fallacies": [],
+   "strongest_moment": {
+    "t": 20.0,
+    "description": "Cites the source precisely"
+   },
+   "weakest_moment": {
+    "t": 55.0,
+    "description": "Does not answer the objection about source bias"
+   },
+   "counter_arguments": [
+    {
+     "target_claim": "The sources are late",
+     "response": "Separate the date of writing from the date of the oral tradition",
+     "sources_hint": "New Testament historians"
+    }
+   ],
+   "nonverbal_observations": [
+    {
+     "observation": "More movement when closing their turn",
+     "related_signal": "energia_movimiento",
+     "t": 58.0,
+     "label": "anything"
+    }
+   ],
+   "steelman": "The earliest sources place the appearances within a few years of the events."
+  },
+  {
+   "speaker_id": "S2",
+   "display_name": "Speaker 2",
+   "worldview_tags": [
+    "atheism"
+   ],
+   "thesis": "Extraordinary claims require extraordinary evidence.",
+   "key_arguments": [
+    {
+     "claim": "The testimonies are not independent",
+     "t_start": 61.0
+    }
+   ],
+   "fallacies": [
+    {
+     "name": "Straw man",
+     "explanation": "Oversimplifies the opposing position",
+     "quote": "you people believe in magic",
+     "t": 75.0,
+     "confidence": 0.3
+    }
+   ],
+   "steelman": "Without independent sources, a natural explanation is more likely."
+  }
+ ],
+ "lessons": [
+  {
+   "title": "Anticipate the objection",
+   "why": "S1 did not answer the bias objection",
+   "drill": "Write 3 objections and answer each one in 30 s",
+   "t": 55.0
+  }
+ ],
+ "questions": [
+  {
+   "question_speaker": "S2",
+   "question_quote": "What independent source do you have?",
+   "question_t": 62.0,
+   "answer_speaker": "S1",
+   "answer_quote": "Paul quotes a creed",
+   "answer_t": 64.0,
+   "verdict": "answers something else",
+   "tactic": "swaps the source question for the date",
+   "confidence": 0.6,
+   "label": "x"
+  }
+ ]
+}

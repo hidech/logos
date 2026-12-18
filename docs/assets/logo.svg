@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Logos</title>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1C1C1E"/><stop offset="1" stop-color="#0E0E0F"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#tile)"/>
+  <rect x="16.5" y="16.5" width="479" height="479" rx="111.5" fill="none" stroke="#3C3C41"/>
+  <!-- italic lambda: the long stroke (one side) and the short stroke (the other side) meet in one argument -->
+  <path d="M170 126 C 204 112, 232 124, 248 164 L 352 392" fill="none" stroke="#EEEAE1" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M264 220 L 172 392" fill="none" stroke="#EEEAE1" stroke-width="34" stroke-linecap="round"/>
+  <!-- the two debaters: speaker A (blue) and speaker B (gold) -->
+  <circle cx="168" cy="436" r="14" fill="#6F9EFA"/>
+  <circle cx="356" cy="436" r="14" fill="#DCB749"/>
+</svg>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logos · ¿Resucitó Jesús? — Análisis</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="logos.css">
+<style>
+  .work { display: grid; grid-template-rows: 52px 1fr; min-width: 0; height: 100vh; }
+  .main { display: grid; grid-template-columns: minmax(0,1fr) var(--inspector-w); min-height: 0; overflow: hidden; }
+  .left { display: grid; grid-template-rows: auto 1fr; gap: var(--space-3); padding: var(--space-3); min-height: 0; min-width: 0; }
+  .top { display: grid; grid-template-columns: minmax(0,1fr) 360px; gap: var(--space-3); min-height: 0; }
+  .trcol { background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--radius-md); display: flex; flex-direction: column; min-height: 0; max-height: 372px; }
+  .trcol .h { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--line); }
+  .insp { border-left: 1px solid var(--line); background: var(--bg); display: flex; flex-direction: column; min-height: 0; }
+  .insp .body { overflow: auto; padding: var(--space-4); flex: 1; }
+  .speakers { display: flex; gap: var(--space-4); margin-left: auto; font-size: var(--text-xs); color: var(--text-2); }
+  .speakers span { display: inline-flex; gap: 6px; align-items: center; }
+  .status { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-xs); color: var(--text-2); padding: 0 var(--space-2); height: 26px; border: 1px solid var(--line); border-radius: var(--radius-full); }
+  .status .dot { background: var(--ok); }
+  .mini { flex: 1; height: 18px; position: relative; border-radius: 3px; background: var(--surface-2); overflow: hidden; max-width: 420px; }
+  .mini i { position: absolute; top: 4px; bottom: 4px; width: 2px; border-radius: 1px; }
+  .mini .win { position: absolute; top: 0; bottom: 0; border: 1px solid var(--text-2); border-radius: 3px; background: color-mix(in srgb, var(--text) 8%, transparent); }
+  .legend { display: flex; gap: var(--space-4); align-items: center; padding: var(--space-2) var(--space-3); border-top: 1px solid var(--line); font-size: var(--text-2xs); color: var(--text-3); flex-wrap: wrap; }
+  .legend span { display: inline-flex; gap: 5px; align-items: center; }
+  .legend .mk svg.g, .legend .an svg.g { fill: var(--m); width: 10px; height: 10px; }
+  .chapters { position: relative; }
+  .chapters span { position: absolute; top: 6px; bottom: 6px; border-radius: 3px; background: var(--surface-2); border: 1px solid var(--line); font-size: var(--text-2xs); color: var(--text-2); padding: 0 6px; display: flex; align-items: center; overflow: hidden; white-space: nowrap; }
+  .chapters span.cur { border-color: var(--line-strong); color: var(--text); background: var(--surface-3); }
+  .tl-labels > div.lane, .tl-tracks > div.lane { height: 46px; }
+  .how { margin-top: var(--space-3); padding: var(--space-3); border-radius: var(--radius-sm); background: var(--surface-2); font-size: var(--text-sm); color: var(--text-2); }
+  .how b { color: var(--text); font-weight: 600; display: block; font-size: var(--text-xs); margin-bottom: 4px; }
+  .nvgrid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+  /* ---- móvil / tablet angosta: se apila (la variante dedicada es 2-analisis-movil.html) ---- */
+  @media (max-width: 1100px) {
+    .main { grid-template-columns: 1fr; overflow: auto; }
+    .insp { border-left: 0; border-top: 1px solid var(--line); }
+    .top { grid-template-columns: 1fr; }
+    .trcol { max-height: 320px; }
+  }
+  @media (max-width: 720px) {
+    .app { grid-template-columns: 1fr; }
+    .rail { display: none; }
+    .speakers, .search, .topbar .btn:not(.icon) { display: none; }
+    .left { padding: var(--space-2); }
+    .tl-body { grid-template-columns: 76px 1fr; }
+    .tl-labels > div { padding: 0 var(--space-2); }
+    .tl-labels .nm { display: none; }
+    .tl-labels > div.sub { padding-left: var(--space-2); }
+    .tl-head .mini, .tl-head .seg, .legend > span:nth-last-child(-n+2), .crumbs .faint, .topbar .status { display: none; }
+    .main, .left, .top, .tl, .insp { min-width: 0; max-width: 100vw; }
+    .controls .scrub { min-width: 40px; }
+    .controls .total { display: none; }
+    .work { height: auto; }
+    .app { height: auto; overflow: visible; }
+  }
+</style>
+</head>
+<body>
+<!--SPRITE-->
+<div class="app">
+  <nav class="rail" aria-label="Principal">
+    <div class="logo" title="Logos">λ</div>
+    <a href="1-biblioteca.html" title="Biblioteca (G B)"><svg class="i"><use href="#i-lib"/></svg></a>
+    <a href="#" aria-current="page" title="Análisis (G A)"><svg class="i"><use href="#i-an"/></svg></a>
+    <a href="3-entrenamiento.html" title="Entrenamiento (G E)"><svg class="i"><use href="#i-mic"/></svg></a>
+    <div class="spacer"></div>
+    <a href="#" title="Proveedores y ajustes (G ,)"><svg class="i"><use href="#i-set"/></svg></a>
+  </nav>
+
+  <div class="work">
+    <header class="topbar">
+      <div class="crumbs grow">
+        <a href="1-biblioteca.html">Biblioteca</a><svg class="i" style="width:14px"><use href="#i-chev"/></svg>
+        <strong>¿Resucitó Jesús?</strong>
+        <span class="faint ellipsis">· Debate público · 1:42:18 · 12 nov 2026</span>
+      </div>
+      <span class="status" title="Todo corrió en tu equipo"><i class="dot"></i>Local · qwen2.5 14B</span>
+      <div class="search"><svg class="i"><use href="#i-search"/></svg><span class="grow">Buscar en el debate…</span><kbd>⌘K</kbd></div>
+      <button class="btn primary"><svg class="i"><use href="#i-mic"/></svg>Practicar esto <kbd>T</kbd></button>
+    </header>
+
+    <div class="main">
+      <section class="left">
+        <div class="top">
+          <!-- REPRODUCTOR -->
+          <div class="player">
+            <div class="frame" data-theme="dark">
+              <svg class="scene" preserveAspectRatio="xMidYMid slice"><use href="#scene"/></svg>
+              <div class="ctx spk s2"><i class="mono-av">B</i><span>Benavente</span><span class="tag mk fal"><svg class="g"><use href="#g-fal"/></svg>Posible falacia</span></div>
+              <div class="caption"><span>Entonces, según usted, cualquiera que muere por algo tiene razón.</span></div>
+            </div>
+            <div class="controls">
+              <button class="btn icon ghost" aria-label="Atrás 5 s (J)"><svg class="i"><use href="#i-back"/></svg></button>
+              <button class="btn icon" aria-label="Pausa (K / espacio)"><svg class="i"><use href="#i-pause"/></svg></button>
+              <button class="btn icon ghost" aria-label="Adelante 5 s (L)"><svg class="i"><use href="#i-fwd"/></svg></button>
+              <span class="mono tnum" style="color:var(--text)">45:12</span><span class="faint total">/ 1:42:18</span>
+              <div class="scrub" aria-hidden="true"><b style="width:44.2%"></b><i style="left:44.2%;background:var(--text)"></i></div>
+              <button class="btn ghost" style="height:30px;padding:0 6px">1×</button>
+              <button class="btn icon ghost" aria-label="Subtítulos (C)"><svg class="i"><use href="#i-cc"/></svg></button>
+              <button class="btn icon ghost" aria-label="Pantalla completa (F)"><svg class="i"><use href="#i-full"/></svg></button>
+            </div>
+          </div>
+
+          <!-- TRANSCRIPCIÓN SINCRONIZADA -->
+          <div class="trcol">
+            <div class="h"><span class="caps grow">Transcripción</span><span class="faint" style="font-size:var(--text-2xs)">Sigue al video</span><kbd>/</kbd></div>
+            <div class="tr" id="tr">
+              <div class="utt spk s3"><i class="mono-av">M</i><div><div class="who"><b>Moderación</b><a class="ts" href="#">43:58</a><span class="ans" style="color:var(--text-2);border-color:var(--line-strong)"><svg class="g" style="fill:currentColor"><use href="#a-q"/></svg>Pregunta a B</span></div>
+                <p>Doctora Benavente, pregunta directa: ¿cómo explica que los discípulos estuvieran dispuestos a morir por esa afirmación?</p></div></div>
+              <div class="utt spk s2"><i class="mono-av">B</i><div><div class="who"><b>Benavente</b><a class="ts" href="#">44:05</a><span class="ans other"><svg class="g" style="fill:currentColor"><use href="#a-other"/></svg>Responde a otra cosa</span></div>
+                <p>Mucha gente muere por creencias falsas. <span class="hl mk tac">La sinceridad no prueba la verdad</span>, y eso vale para cualquier religión.</p></div></div>
+              <div class="utt spk"><i class="mono-av">A</i><div><div class="who"><b>Arriaga</b><a class="ts" href="#">44:31</a></div>
+                <p><span class="hl mk">Esa comparación no funciona: otros mueren por lo que les contaron; ellos decían haberlo visto.</span> Nadie muere por lo que sabe que inventó.</p></div></div>
+              <div class="utt spk s2 now"><i class="mono-av">B</i><div><div class="who"><b>Benavente</b><a class="ts" href="#">45:10</a></div>
+                <p><span class="hl wavy mk fal">Entonces, según usted, cualquiera que muere por algo <span class="w-now">tiene</span> razón.</span></p></div></div>
+              <div class="utt spk"><i class="mono-av">A</i><div><div class="who"><b>Arriaga</b><a class="ts" href="#">45:22</a></div>
+                <p>No dije eso. Y además, <span class="hl wavy mk fal">toda la academia seria acepta la tumba vacía</span>.</p></div></div>
+              <div class="utt spk s3"><i class="mono-av">M</i><div><div class="who"><b>Moderación</b><a class="ts" href="#">45:40</a></div>
+                <p>Señor Arriaga, ¿qué fuente fuera del Nuevo Testamento confirma la tumba vacía?</p></div></div>
+              <div class="utt spk"><i class="mono-av">A</i><div><div class="who"><b>Arriaga</b><a class="ts" href="#">45:47</a><span class="ans dodge"><svg class="g" style="fill:currentColor"><use href="#a-dodge"/></svg>Evade</span></div>
+                <p>Bueno, lo importante es que los relatos son muy tempranos…</p></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LÍNEA DE TIEMPO -->
+        <div class="tl">
+          <div class="tl-head">
+            <span class="caps">Línea de tiempo</span>
+            <span class="faint mono" style="font-size:var(--text-2xs)">38:00 – 52:00</span>
+            <div class="mini" id="mini" aria-label="Mapa del debate completo"></div>
+            <div class="grow"></div>
+            <div class="seg" role="group" aria-label="Filtrar marcadores">
+              <button aria-pressed="true">Todo</button><button aria-pressed="false">Falacias</button><button aria-pressed="false">Preguntas</button><button aria-pressed="false">No verbal</button>
+            </div>
+            <button class="btn icon ghost" aria-label="Alejar (−)">−</button><button class="btn icon ghost" aria-label="Acercar (+)">+</button>
+          </div>
+          <div class="tl-body">
+            <div class="tl-labels">
+              <div class="ruler"></div>
+              <div class="sub" style="padding-left:var(--space-3)">Bloques</div>
+              <div class="lane spk"><i class="mono-av">A</i><span class="nm">Arriaga</span></div>
+              <div class="lane spk s2"><i class="mono-av">B</i><span class="nm">Benavente</span></div>
+              <div class="lane spk s3"><i class="mono-av">M</i><span class="nm">Moderación</span></div>
+              <div><svg class="g" style="fill:var(--text-3)"><use href="#a-q"/></svg><span class="nm">¿Respondió?</span></div>
+              <div class="sub">Interrupciones</div>
+              <div class="sub">Movimiento A</div>
+              <div class="sub">Movimiento B</div>
+            </div>
+            <div class="tl-tracks" id="tracks">
+              <div class="ruler" id="ruler"></div>
+              <div class="sub chapters" id="chap"></div>
+              <div class="lane spk" id="lA"></div>
+              <div class="lane spk s2" id="lB"></div>
+              <div class="lane spk s3" id="lM"></div>
+              <div id="lQ"></div>
+              <div class="sub" id="lI"></div>
+              <div class="sub" id="nA"></div>
+              <div class="sub" id="nB"></div>
+              <div class="brush" id="brush" style="display:none"></div>
+              <div class="playhead" id="ph"></div>
+            </div>
+          </div>
+          <div class="legend">
+            <span class="mk"><svg class="g"><use href="#g-arg"/></svg>Argumento sólido</span>
+            <span class="mk fal"><svg class="g"><use href="#g-fal"/></svg>Posible falacia</span>
+            <span class="mk evi"><svg class="g"><use href="#g-evi"/></svg>Evidencia</span>
+            <span class="mk tac"><svg class="g"><use href="#g-tac"/></svg>Táctica</span>
+            <span class="an" style="--m:var(--ans-yes)"><svg class="g"><use href="#a-yes"/></svg>Responde</span>
+            <span class="an" style="--m:var(--ans-other)"><svg class="g"><use href="#a-other"/></svg>A otra cosa</span>
+            <span class="an" style="--m:var(--ans-dodge)"><svg class="g"><use href="#a-dodge"/></svg>Evade</span>
+            <span class="grow"></span>
+            <span><kbd>[</kbd><kbd>]</kbd> marcador anterior / siguiente</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- INSPECTOR -->
+      <aside class="insp" aria-label="Análisis">
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true">Momento</button>
+          <button role="tab" aria-selected="false">Resumen</button>
+          <button role="tab" aria-selected="false">Falacias <span class="n">11</span></button>
+          <button role="tab" aria-selected="false">Tácticas</button>
+          <button role="tab" aria-selected="false">Lecciones</button>
+        </div>
+        <div class="body">
+          <!-- tarjeta seleccionada -->
+          <article class="card marked mk fal">
+            <div class="meta"><span class="tag"><svg class="g"><use href="#g-fal"/></svg>POSIBLE FALACIA</span><span class="spk s2 row" style="gap:5px"><i class="mono-av" style="width:18px;height:18px;font-size:10px">B</i>Benavente</span><span class="grow"></span><a class="ts" href="#">45:10</a></div>
+            <h4>Hombre de paja</h4>
+            <div class="conf" title="Interpretación del modelo, no un hecho"><i><b class="on"></b><b class="on"></b><b></b></i>Confianza media · 0,62</div>
+            <blockquote class="q">«Entonces, según usted, cualquiera que muere por algo tiene razón.»</blockquote>
+            <p style="margin-top:var(--space-3)">Arriaga dijo algo más estrecho: <em>nadie muere por lo que sabe que inventó</em>. La reformulación le atribuye una tesis más débil que él no defendió.</p>
+            <div class="how"><b>Cómo responder sin perder el hilo</b>«Mi punto no es que la muerte pruebe la verdad; es que pone a prueba la sinceridad de testigos directos.»</div>
+            <div class="foot"><span>Por qué “posible”: el modelo puede leer mal la intención.</span><span class="grow"></span><button class="btn ghost" style="height:26px">No estoy de acuerdo</button></div>
+          </article>
+
+          <!-- equidad -->
+          <div class="section-h"><span class="caps">Equidad del debate</span><span class="faint" style="font-size:var(--text-2xs)">medido · diarización</span></div>
+          <div class="card fair">
+            <div class="bar" aria-label="Tiempo de palabra">
+              <span class="pat" style="width:44%;--c:var(--spk-1);--t:var(--spk-1-tint)"></span>
+              <span class="pat s2" style="width:43%;--c:var(--spk-2);--t:var(--spk-2-tint)"></span>
+              <span class="pat s3" style="width:13%;--c:var(--spk-3);--t:var(--spk-3-tint)"></span>
+            </div>
+            <table>
+              <thead><tr><th>Participante</th><th>Palabra</th><th>Interr.</th><th title="Responde · a otra cosa · evade (juicio del modelo)"><span style="display:inline-flex;gap:4px;align-items:center"><svg class="g" style="fill:var(--ans-yes);width:9px"><use href="#a-yes"/></svg><svg class="g" style="fill:var(--ans-other);width:9px"><use href="#a-other"/></svg><svg class="g" style="fill:var(--ans-dodge);width:9px"><use href="#a-dodge"/></svg>*</span></th></tr></thead>
+              <tbody>
+                <tr><td><span class="row spk" style="gap:6px"><i class="mono-av" style="width:18px;height:18px;font-size:10px">A</i>Arriaga</span></td><td><strong>44 %</strong> <span class="faint">45:01</span></td><td>6</td><td><span style="color:var(--ans-yes)">4</span> · <span style="color:var(--ans-other)">1</span> · <span style="color:var(--ans-dodge)">2</span> <span class="faint">de 7</span></td></tr>
+                <tr><td><span class="row spk s2" style="gap:6px"><i class="mono-av" style="width:18px;height:18px;font-size:10px">B</i>Benavente</span></td><td><strong>43 %</strong> <span class="faint">43:59</span></td><td><strong>9</strong></td><td><span style="color:var(--ans-yes)">5</span> · <span style="color:var(--ans-other)">2</span> · <span style="color:var(--ans-dodge)">0</span> <span class="faint">de 7</span></td></tr>
+                <tr><td><span class="row spk s3" style="gap:6px"><i class="mono-av" style="width:18px;height:18px;font-size:10px">M</i>Moderación</span></td><td>13 % <span class="faint">13:18</span></td><td>3</td><td class="faint">hizo 14 preguntas</td></tr>
+              </tbody>
+            </table>
+            <div class="faint" style="font-size:var(--text-2xs)">Palabra e interrupciones: medidas. * Respuestas: juicio del modelo, no medido.</div>
+          </div>
+
+          <!-- steelman -->
+          <div class="section-h"><span class="caps">Steelman</span><div class="seg"><button aria-pressed="false">De A</button><button aria-pressed="true">De B</button></div></div>
+          <article class="card steel">
+            <span class="lbl"><svg class="i" style="width:14px;height:14px"><use href="#i-scale"/></svg>La mejor versión de Benavente</span>
+            <h4>La disposición a morir muestra convicción, no exactitud histórica.</h4>
+            <ol>
+              <li>Las experiencias de duelo intenso producen percepciones vívidas y compartidas.</li>
+              <li>Una comunidad que esperaba una vindicación pudo interpretar esas experiencias como apariciones.</li>
+              <li>No tenemos registros independientes de cómo murió cada discípulo ni de qué se les ofreció negar.</li>
+            </ol>
+            <div class="foot"><span>Úsalo para responder a lo más fuerte, no a lo más fácil.</span><span class="grow"></span><a class="ts" href="#">ver 3 momentos</a></div>
+          </article>
+
+          <!-- no verbal -->
+          <div class="section-h"><span class="caps">No verbal en este momento</span><span class="faint" style="font-size:var(--text-2xs)">45:08 – 45:14</span></div>
+          <div class="nvgrid">
+            <div class="nv measured">
+              <span class="kind"><svg class="i" style="width:12px;height:12px"><use href="#i-check"/></svg>Medido</span>
+              <div class="val" style="margin-top:var(--space-2)">+38<small>%</small></div>
+              <div class="muted" style="font-size:var(--text-xs);margin-top:4px">Energía de movimiento de B sobre su media</div>
+              <div class="src">pose · 30 fps · MediaPipe</div>
+            </div>
+            <div class="nv observed">
+              <span class="kind">◌ Observación del modelo</span>
+              <p>Se inclina hacia adelante y acelera al reformular.</p>
+              <div class="src">no es un hecho · basada en “energía de movimiento”</div>
+            </div>
+          </div>
+          <p class="faint" style="font-size:var(--text-2xs);margin-top:var(--space-4)">Logos no declara ganadores. Personas y datos de este ejemplo son ficticios.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<script>
+// Render de la línea de tiempo (datos de ejemplo deterministas)
+const W0 = 38*60, W1 = 52*60, P = t => ((t - W0) / (W1 - W0) * 100).toFixed(3) + '%';
+const mmss = s => `${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,'0')}`;
+const ruler = document.getElementById('ruler');
+for (let m = 38; m <= 52; m += 2) if (m > 38 && m < 52) ruler.insertAdjacentHTML('beforeend', `<span style="left:${P(m*60)}">${m}:00</span>`);
+const chapters = [[W0-30,2470,'Testigos y credibilidad'],[2470,2735,'¿Por qué morirían por una mentira?'],[2735,3010,'La tumba vacía'],[3010,W1+60,'Alucinaciones colectivas']];
+document.getElementById('chap').innerHTML = chapters.map(([a,b,n]) => `<span class="${a<=2712&&2712<b?'cur':''}" style="left:calc(${P(Math.max(a,W0))} + 2px);width:calc(${((Math.min(b,W1)-Math.max(a,W0))/(W1-W0)*100).toFixed(2)}% - 4px)">${n}</span>`).join('');
+// turnos [inicio, fin, hablante]
+const turns = [[2280,2352,'A'],[2352,2361,'M'],[2361,2440,'B'],[2432,2437,'A'],[2440,2512,'A'],[2508,2514,'B'],[2514,2530,'M'],[2530,2606,'B'],[2606,2638,'A'],[2638,2645,'M'],[2645,2671,'B'],[2671,2710,'A'],[2707,2709,'B'],[2710,2722,'B'],[2722,2740,'A'],[2740,2747,'M'],[2747,2790,'A'],[2786,2795,'B'],[2795,2850,'B'],[2850,2858,'M'],[2858,2935,'A'],[2930,2934,'B'],[2935,2990,'B'],[2990,3001,'M'],[3001,3080,'A'],[3080,3120,'B']];
+const lane = {A:'lA', B:'lB', M:'lM'};
+for (const [a,b,s] of turns) document.getElementById(lane[s]).insertAdjacentHTML('beforeend', `<span class="seg-b pat" style="left:${P(a)};width:${((b-a)/(W1-W0)*100).toFixed(3)}%"></span>`);
+// marcadores [t, hablante, tipo, sel]
+const marks = [[2318,'A','evi'],[2341,'A','arg'],[2398,'B','arg'],[2420,'B','tac'],[2470,'A','fal'],[2496,'A','evi'],[2560,'B','evi'],[2590,'B','fal'],[2622,'A','tac'],[2650,'B','tac'],[2680,'A','arg'],[2712,'B','fal',1],[2729,'A','fal'],[2770,'A','evi'],[2815,'B','arg'],[2880,'A','arg'],[2905,'A','tac'],[2960,'B','fal'],[3030,'A','evi'],[3100,'B','arg']];
+const gl = {arg:'g-arg',fal:'g-fal',evi:'g-evi',tac:'g-tac'}, nm = {arg:'Argumento sólido',fal:'Posible falacia',evi:'Evidencia',tac:'Táctica'};
+for (const [t,s,k,sel] of marks) document.getElementById(lane[s]).insertAdjacentHTML('beforeend', `<button class="pin mk ${k==='arg'?'':k}${sel?' sel':''}" style="left:${P(t)}" aria-label="${nm[k]} · ${mmss(t)}" title="${nm[k]} · ${mmss(t)}"><svg class="g"><use href="#${gl[k]}"/></svg></button>`);
+// preguntas: [t, tipo]
+const qs = [[2361,'yes'],[2530,'yes'],[2645,'other'],[2747,'dodge'],[2795,'yes'],[2935,'other'],[3001,'yes']];
+const an = {yes:['a-yes','Responde'],other:['a-other','Responde a otra cosa'],dodge:['a-dodge','Evade']};
+for (const [t,k] of qs) document.getElementById('lQ').insertAdjacentHTML('beforeend', `<button class="pin a ${k}" style="left:${P(t)}" aria-label="${an[k][1]} · ${mmss(t)}" title="${an[k][1]} · ${mmss(t)}"><svg class="g"><use href="#${an[k][0]}"/></svg></button>`);
+// señales medidas: energía de movimiento (sparkline)
+function spark(id, seed, cssVar, speakingTurns) {
+  let x = seed; const rnd = () => (x = (x * 9301 + 49297) % 233280) / 233280;
+  const pts = []; for (let i = 0; i <= 200; i++) { const t = W0 + (W1-W0)*i/200; const on = speakingTurns.some(([a,b]) => t>=a && t<=b);
+    const base = on ? 0.45 + rnd()*0.35 : 0.08 + rnd()*0.12; const spike = (Math.abs(t-2711) < 8 && id==='nB') ? 0.35 : 0; pts.push([i/2, 100 - Math.min(0.98, base+spike)*100]); }
+  const d = 'M' + pts.map(p => p.map(v=>v.toFixed(1)).join(' ')).join(' L');
+  document.getElementById(id).innerHTML = `<svg class="spark" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${d} L100 100 L0 100Z" fill="var(${cssVar}-tint)"/><path d="${d}" fill="none" stroke="var(${cssVar})" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>`;
+}
+spark('nA', 7, '--spk-1', turns.filter(t=>t[2]==='A')); spark('nB', 3, '--spk-2', turns.filter(t=>t[2]==='B'));
+document.getElementById('ph').style.left = P(2712);
+const overl = [[2432,'A'],[2508,'B'],[2707,'B'],[2786,'B'],[2930,'B']];
+for (const [t,s] of overl) document.getElementById('lI').insertAdjacentHTML('beforeend', `<span class="spk ${s==='B'?'s2':''}" title="${s==='A'?'Arriaga':'Benavente'} interrumpe · ${mmss(t)}" style="position:absolute;left:${P(t)};top:5px;bottom:5px;width:3px;border-radius:1px;background:var(--c)"></span>`);
+const tr = document.getElementById('tr'), now = tr.querySelector('.now'); tr.scrollTop = now.offsetTop - tr.offsetTop - 120;
+// minimapa del debate completo (0 – 1:42:18)
+const TOT = 6138, mini = document.getElementById('mini');
+let y = 11; const r2 = () => (y = (y * 9301 + 49297) % 233280) / 233280;
+for (let i = 0; i < 46; i++) { const t = r2()*TOT; const k = ['arg','fal','evi','tac'][Math.floor(r2()*4)]; const c = {arg:'--mk-argument',fal:'--mk-fallacy',evi:'--mk-evidence',tac:'--mk-tactic'}[k]; mini.insertAdjacentHTML('beforeend', `<i style="left:${(t/TOT*100).toFixed(2)}%;background:var(${c});opacity:.75"></i>`); }
+mini.insertAdjacentHTML('beforeend', `<span class="win" style="left:${(W0/TOT*100).toFixed(2)}%;width:${((W1-W0)/TOT*100).toFixed(2)}%"></span>`);
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Logos · debate analysis</title>
+    <script>
+      // saved theme and language before first paint (avoids a flash of the wrong theme)
+      try { var t = localStorage.getItem("logos:theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+      try { var l = localStorage.getItem("logos:lang"); if (l === "en" || l === "es") document.documentElement.lang = l; } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

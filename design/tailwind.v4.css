@@ -1,0 +1,42 @@
+/* Logos — mapeo para Tailwind v4 (CSS-first). Uso:
+     @import "tailwindcss";
+     @import "./tokens.css";
+     @import "./tailwind.v4.css";
+   `inline` hace que las utilidades lean la variable en tiempo de ejecución,
+   así el cambio de tema ([data-theme]) funciona sin recompilar.
+   Nota: no probado contra un build real de v4 todavía (la app aún no tiene frontend). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-bg: var(--bg);
+  --color-surface-1: var(--surface-1); --color-surface-2: var(--surface-2); --color-surface-3: var(--surface-3);
+  --color-well: var(--well);
+  --color-line: var(--line); --color-line-strong: var(--line-strong); --color-line-input: var(--line-input);
+  --color-text: var(--text); --color-text-2: var(--text-2); --color-text-3: var(--text-3); --color-text-disabled: var(--text-disabled); --color-text-well: var(--on-well);
+  --color-primary: var(--primary); --color-primary-hover: var(--primary-hover); --color-on-primary: var(--on-primary);
+  --color-focus: var(--focus);
+  --color-spk-1: var(--spk-1); --color-spk-2: var(--spk-2); --color-spk-3: var(--spk-3); --color-spk-4: var(--spk-4);
+  --color-spk-1-tint: var(--spk-1-tint); --color-spk-2-tint: var(--spk-2-tint); --color-spk-3-tint: var(--spk-3-tint); --color-spk-4-tint: var(--spk-4-tint);
+  --color-mk-fallacy: var(--mk-fallacy); --color-mk-fallacy-bg: var(--mk-fallacy-bg);
+  --color-mk-argument: var(--mk-argument); --color-mk-argument-bg: var(--mk-argument-bg);
+  --color-mk-evidence: var(--mk-evidence); --color-mk-evidence-bg: var(--mk-evidence-bg);
+  --color-mk-tactic: var(--mk-tactic); --color-mk-tactic-bg: var(--mk-tactic-bg);
+  --color-ans-yes: var(--ans-yes); --color-ans-dodge: var(--ans-dodge); --color-ans-other: var(--ans-other);
+  --color-ok: var(--ok); --color-warn: var(--warn); --color-danger: var(--danger); --color-info: var(--info);
+  --color-measured: var(--measured); --color-observed: var(--observed);
+  --spacing: 4px;
+}
+/* Fuentes, radios y curvas: tokens.css ya usa los mismos nombres que Tailwind v4
+   (--font-display, --radius-md, --ease-out). Escribir `--font-display: var(--font-display)`
+   aquí crearía una referencia circular, así que se repiten los valores literales.
+   Si cambias uno en tokens.css, cámbialo aquí también (scripts/check-sync.mjs lo verifica). */
+@theme {
+  --font-display: "Newsreader", "Iowan Old Style", "Charter", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, -apple-system, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --radius-xs: 3px; --radius-sm: 5px; --radius-md: 8px; --radius-lg: 12px; --radius-xl: 16px;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.6, 0, 0.3, 1);
+}

@@ -1,0 +1,86 @@
+# APPROXIMATE prices in USD per 1M tokens (standard rate, no batch or discounts).
+# Editable: change them here if the provider changes its prices. Each block carries its source
+# and the date it was checked. Verify at the source before making decisions with these numbers.
+approximate: true
+
+anthropic:
+  source: https://platform.claude.com/docs/en/about-claude/pricing
+  checked: 2026-12-14
+  image_tokens:
+    # Claude 4.7+ (high resolution): ceil(width/28) * ceil(height/28), capped at 4784 tokens and a 2576 px long edge
+    source: https://platform.claude.com/docs/en/build-with-claude/vision
+    checked: 2026-12-14
+    patch_px: 28
+    max_tokens: 4784
+    max_long_edge: 2576
+  models:
+    claude-opus-5-5:   {input: 4.00, output: 20.00, cache_read: 0.20, cache_write: 5.00}
+    claude-sonnet-5-5: {input: 2.00, output: 10.00, cache_read: 0.10, cache_write: 2.50}
+    claude-haiku-5-5:
+      input: 0.10
+      output: 0.50
+      cache_read: 0.01
+      cache_write: 0.125
+      long_threshold: 100000   # if the prompt exceeds 100k tokens, the whole request pays "long"
+      long: {input: 0.50, output: 2.50, cache_read: 0.05, cache_write: 0.625}
+
+openai:
+  source: https://developers.openai.com/api/docs/pricing
+  checked: 2026-12-14
+  audio_tokens_per_second: 20      # "OpenAI bills 20 input tokens per second" (same page)
+  image_tokens:
+    # Official video example: 4 frames 768x432 ~ 1616 tokens => ~404 tokens per frame
+    source: https://developers.openai.com/api/docs/guides/tools-video-understanding
+    checked: 2026-12-14
+    tokens_per_768x432_frame: 404
+  models:
+    gpt-6.3-astra:
+      input: 8.00
+      output: 40.00
+      cache_read: 0.40
+      long_threshold: 272000   # "Short context: <=272K input tokens"
+      long: {input: 16.00, output: 60.00, cache_read: 0.80}
+    gpt-6.2-sol:
+      input: 2.00
+      output: 10.00
+      cache_read: 0.10
+      long_threshold: 272000
+      long: {input: 4.00, output: 15.00, cache_read: 0.20}
+    gpt-6.1-terra:
+      input: 1.00
+      output: 5.00
+      cache_read: 0.05
+      long_threshold: 272000
+      long: {input: 2.00, output: 7.50, cache_read: 0.10}
+
+gemini:
+  # ai.google.dev/gemini-api/docs/pricing redirects (301) to this URL:
+  source: https://aistudio.google.com/docs/pricing
+  checked: 2026-12-14
+  video_tokens:
+    # https://aistudio.google.com/docs/video-understanding : 1 fps by default;
+    # 66 tokens/frame at low resolution (default), 258 at the others; audio 32 tokens/s
+    source: https://aistudio.google.com/docs/video-understanding
+    checked: 2026-12-14
+    fps: 1
+    tokens_per_frame_low: 66
+    tokens_per_frame_default: 258
+    audio_tokens_per_second: 32
+  models:
+    # The page does not split prices by modality for the 4 series; no cache price listed
+    # (cached input is charged at the input price: a conservative estimate).
+    gemini-4-hydrogen: {input: 1.50, output: 7.50}
+    gemini-4-neon:     {input: 3.00, output: 15.00}
+    gemini-4-carbon:   {input: 4.00, output: 20.00}
+    gemini-3.8-flash:
+      # dated price: goes up on 2027-01-01
+      periods:
+        - {until: 2026-12-31, input: 0.75, output: 3.75}
+        - {from: 2027-01-01, input: 1.50, output: 7.50}
+    gemini-3.5-flash-lite: {input: 0.30, output: 2.50}
+
+claude-cli:
+  source: null   # no per-token price: it uses up the subscription usage limit
+  checked: 2026-12-14
+  note: "Uses the user's subscription (no per-token charge). If the CLI reports total_cost_usd, that is an API-equivalent figure, not what you pay."
+  models: {}

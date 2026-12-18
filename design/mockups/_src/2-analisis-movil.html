@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Logos · ¿Resucitó Jesús? — móvil</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="logos.css">
+<style>
+  body { background: var(--bg); }
+  .phone { max-width: 430px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; position: relative; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+  @media (max-width: 440px) { .phone { border: 0; } }
+  .mhead { height: 52px; display: flex; align-items: center; gap: var(--space-1); padding: 0 var(--space-1); }
+  .mhead .btn.icon { width: var(--hit-min); height: var(--hit-min); }
+  .mhead strong { font: 500 var(--text-lg)/1.2 var(--font-display); }
+  .mhead .faint { font-size: var(--text-2xs); }
+  .sticky { position: sticky; top: 0; z-index: var(--z-sticky); background: var(--bg); }
+  .player { border-radius: 0; border-left: 0; border-right: 0; }
+  .caption { font-size: var(--text-sm); bottom: var(--space-2); }
+  .ctx { top: var(--space-2); left: var(--space-2); }
+  .strip { padding: var(--space-2) var(--space-4) var(--space-3); border-bottom: 1px solid var(--line); }
+  .strip .lanes { position: relative; height: 40px; border-radius: var(--radius-xs); background: var(--surface-1); overflow: hidden; }
+  .strip .ln { position: absolute; left: 0; right: 0; height: 9px; }
+  .strip .ln span { position: absolute; top: 0; bottom: 0; border-radius: 1px; border-top: 1.5px solid var(--c); }
+  .strip i.m { position: absolute; bottom: 2px; width: 2px; height: 9px; border-radius: 1px; }
+  .strip .ph { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text); border-radius: 1px; }
+  .strip .row { margin-top: 6px; font-size: var(--text-xs); color: var(--text-3); }
+  .mtabs { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+  .mtabs button { height: var(--hit-min); border: 0; background: none; color: var(--text-3); font: 500 var(--text-sm)/1 var(--font-sans); position: relative; }
+  .mtabs button[aria-selected="true"] { color: var(--text); }
+  .mtabs button[aria-selected="true"]::after { content: ""; position: absolute; left: 20%; right: 20%; bottom: -1px; height: 2px; background: var(--text); border-radius: 2px; }
+  .mbody { padding: var(--space-4) var(--space-4) 112px; display: grid; gap: var(--space-3); }
+  .card + .card { margin-top: 0; }
+  .card h4 { font-size: var(--text-xl); }
+  .card p, .how { font-size: var(--text-md); }
+  blockquote.q { font-size: var(--text-lg); }
+  .ansrow { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-md); min-height: var(--hit-min); background: var(--surface-1); }
+  .ansrow .ans { height: 28px; }
+  .bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 430px; padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom)); display: grid; grid-template-columns: var(--hit-min) 1fr var(--hit-min); gap: var(--space-2); background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); border-top: 1px solid var(--line); z-index: var(--z-sticky); }
+  .bar .btn { height: var(--hit-min); justify-content: center; font-size: var(--text-md); }
+  .bar .btn.icon { width: var(--hit-min); }
+  .how { margin-top: var(--space-3); padding: var(--space-3); border-radius: var(--radius-sm); background: var(--surface-2); color: var(--text-2); }
+  .how b { color: var(--text); font-weight: 600; display: block; font-size: var(--text-xs); margin-bottom: 4px; }
+  .fairmini { display: grid; gap: var(--space-2); }
+  .fairmini .l { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: var(--space-2); font-size: var(--text-sm); }
+  .fairmini .track { height: 8px; background: var(--surface-3); border-radius: 2px; overflow: hidden; }
+  .fairmini .track span { display: block; height: 100%; box-shadow: inset 0 0 0 1px var(--c); }
+</style>
+</head>
+<body>
+<!--SPRITE-->
+<div class="phone">
+  <div class="sticky">
+    <header class="mhead">
+      <a class="btn icon ghost" href="1-biblioteca.html" aria-label="Volver a la biblioteca"><svg class="i" style="transform:scaleX(-1)"><use href="#i-chev"/></svg></a>
+      <div class="grow"><strong class="ellipsis" style="display:block">¿Resucitó Jesús?</strong><span class="faint">Arriaga vs Benavente · 1:42:18</span></div>
+      <button class="btn icon ghost" aria-label="Más opciones"><svg class="i"><use href="#i-dots"/></svg></button>
+    </header>
+    <div class="player">
+      <div class="frame" data-theme="dark">
+        <svg class="scene" preserveAspectRatio="xMidYMid slice"><use href="#scene"/></svg>
+        <div class="ctx spk s2"><i class="mono-av">B</i><span class="tag mk fal"><svg class="g"><use href="#g-fal"/></svg>Posible falacia</span></div>
+        <div class="caption"><span>Entonces, según usted, cualquiera que muere por algo tiene razón.</span></div>
+      </div>
+    </div>
+    <div class="strip" aria-label="Línea de tiempo resumida; desliza para moverte">
+      <div class="lanes" id="lanes"></div>
+      <div class="row"><span class="mono tnum" style="color:var(--text)">45:12</span><span>/ 1:42:18</span><span class="grow"></span><span>Desliza para moverte</span></div>
+    </div>
+    <div class="mtabs" role="tablist">
+      <button role="tab" aria-selected="true">Momento</button>
+      <button role="tab" aria-selected="false">Texto</button>
+      <button role="tab" aria-selected="false">Equidad</button>
+      <button role="tab" aria-selected="false">Lecciones</button>
+    </div>
+  </div>
+
+  <main class="mbody">
+    <article class="card marked mk fal">
+      <div class="meta"><span class="tag"><svg class="g"><use href="#g-fal"/></svg>POSIBLE FALACIA</span><span class="spk s2 row" style="gap:5px"><i class="mono-av" style="width:18px;height:18px;font-size:10px">B</i>Benavente</span><span class="grow"></span><span class="ts">45:10</span></div>
+      <h4>Hombre de paja</h4>
+      <div class="conf"><i><b class="on"></b><b class="on"></b><b></b></i>Confianza media · 0,62</div>
+      <blockquote class="q">«Entonces, según usted, cualquiera que muere por algo tiene razón.»</blockquote>
+      <p style="margin-top:var(--space-3)">Arriaga dijo algo más estrecho: <em>nadie muere por lo que sabe que inventó</em>.</p>
+      <div class="how"><b>Cómo responder</b>«Mi punto no es que la muerte pruebe la verdad; es que pone a prueba la sinceridad de testigos directos.»</div>
+    </article>
+
+    <div class="ansrow"><span class="spk"><i class="mono-av">A</i></span><div class="grow" style="font-size:var(--text-sm)"><div>¿Qué fuente fuera del NT confirma la tumba vacía?</div><div class="faint" style="font-size:var(--text-xs)">Pregunta de Moderación · 45:40</div></div><span class="ans dodge"><svg class="g" style="fill:currentColor"><use href="#a-dodge"/></svg>Evade</span></div>
+
+    <section class="card">
+      <div class="section-h" style="margin:0 0 var(--space-3)"><span class="caps">Equidad</span><span class="faint" style="font-size:var(--text-2xs)">medido</span></div>
+      <div class="fairmini">
+        <div class="l spk"><i class="mono-av">A</i><div class="track"><span class="pat" style="width:44%"></span></div><span class="tnum">44 % · <span class="faint">6 interr.</span></span></div>
+        <div class="l spk s2"><i class="mono-av">B</i><div class="track"><span class="pat" style="width:43%"></span></div><span class="tnum">43 % · <strong>9 interr.</strong></span></div>
+        <div class="l spk s3"><i class="mono-av">M</i><div class="track"><span class="pat" style="width:13%"></span></div><span class="tnum">13 % · <span class="faint">3 interr.</span></span></div>
+      </div>
+    </section>
+
+    <article class="card steel">
+      <span class="lbl"><svg class="i" style="width:14px;height:14px"><use href="#i-scale"/></svg>Steelman · la mejor versión de B</span>
+      <h4>La disposición a morir muestra convicción, no exactitud histórica.</h4>
+      <p>Duelo intenso, expectativa de vindicación y falta de registros independientes sobre cada martirio.</p>
+    </article>
+  </main>
+
+  <nav class="bar" aria-label="Navegar marcadores">
+    <button class="btn icon" aria-label="Marcador anterior"><svg class="i" style="transform:scaleX(-1)"><use href="#i-chev"/></svg></button>
+    <button class="btn primary"><svg class="i"><use href="#i-mic"/></svg>Practicar esta respuesta</button>
+    <button class="btn icon" aria-label="Marcador siguiente"><svg class="i"><use href="#i-chev"/></svg></button>
+  </nav>
+</div>
+<script>
+const TOT = 6138, P = t => (t / TOT * 100).toFixed(2) + '%', el = document.getElementById('lanes');
+let x = 5; const r = () => (x = (x * 9301 + 49297) % 233280) / 233280;
+const lanes = [['A','--spk-1','--spk-1-tint',4],['B','--spk-2','--spk-2-tint',15]];
+for (const [n, c, t, top] of lanes) { let h = `<div class="ln" style="top:${top}px;--c:var(${c})">`; let s = 0; while (s < TOT) { const d = 40 + r()*160; if (r() > 0.45) h += `<span style="left:${P(s)};width:${(d/TOT*100).toFixed(2)}%;background:var(${t})"></span>`; s += d; } el.insertAdjacentHTML('beforeend', h + '</div>'); }
+const cols = ['--mk-argument','--mk-fallacy','--mk-evidence','--mk-tactic'];
+for (let i = 0; i < 34; i++) el.insertAdjacentHTML('beforeend', `<i class="m" style="left:${P(r()*TOT)};background:var(${cols[Math.floor(r()*4)]})"></i>`);
+el.insertAdjacentHTML('beforeend', `<span class="ph" style="left:${P(2712)}"></span>`);
+</script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logos · Biblioteca</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="logos.css">
+<style>
+  .work { display: grid; grid-template-rows: 52px 1fr; height: 100vh; min-width: 0; }
+  .main { display: grid; grid-template-columns: minmax(0,1fr) var(--inspector-w); min-height: 0; overflow: hidden; }
+  .content { overflow: auto; padding: var(--space-8) var(--space-8) var(--space-10); }
+  h1 { font: 400 var(--text-3xl)/1.1 var(--font-display); margin: 0; letter-spacing: -0.015em; }
+  h1 em { color: var(--text-3); }
+  .kpis { display: flex; gap: var(--space-6); margin-top: var(--space-3); color: var(--text-2); font-size: var(--text-sm); }
+  .kpis b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .filters { display: flex; gap: var(--space-2); margin: var(--space-6) 0 var(--space-3); flex-wrap: wrap; align-items: center; }
+  table.lib { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+  .lib th { text-align: left; font: 600 var(--text-2xs)/1 var(--font-sans); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--text-3); padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .lib td { padding: var(--space-3); border-bottom: 1px solid var(--line); vertical-align: middle; color: var(--text-2); }
+  .lib tr:hover td { background: var(--surface-1); }
+  .lib tr.sel td { background: var(--surface-1); }
+  .lib tr.sel td:first-child { box-shadow: inset 2px 0 0 var(--text); }
+  .lib .t { font: 500 var(--text-md)/1.3 var(--font-display); color: var(--text); }
+  .lib .who { display: flex; gap: 4px; align-items: center; margin-top: 4px; font-size: var(--text-xs); color: var(--text-3); }
+  .counts { display: flex; gap: var(--space-3); font-variant-numeric: tabular-nums; font-size: var(--text-xs); }
+  .counts span { display: inline-flex; gap: 4px; align-items: center; color: var(--text-2); }
+  .counts svg.g { fill: var(--m); width: 9px; height: 9px; }
+  .st { display: grid; gap: 6px; min-width: 150px; font-size: var(--text-xs); }
+  .side { border-left: 1px solid var(--line); overflow: auto; padding: var(--space-6) var(--space-5); background: var(--bg); }
+  .side h2 { font: 400 var(--text-xl)/1.2 var(--font-display); margin: 0 0 var(--space-4); }
+  .drop { border: 1.5px dashed var(--line-input); border-radius: var(--radius-lg); padding: var(--space-8) var(--space-4); text-align: center; background: var(--surface-1); }
+  .drop .ic { width: 44px; height: 44px; margin: 0 auto var(--space-3); border-radius: var(--radius-md); display: grid; place-items: center; border: 1px solid var(--line-strong); color: var(--text-2); }
+  .drop strong { display: block; font-weight: 600; font-size: var(--text-base); }
+  .drop .faint { font-size: var(--text-xs); margin-top: 4px; }
+  .or { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-4) 0; color: var(--text-3); font-size: var(--text-xs); }
+  .or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .field { display: flex; align-items: center; gap: var(--space-2); height: 40px; border: 1px solid var(--line-input); border-radius: var(--radius-sm); padding: 0 var(--space-3); color: var(--text-3); font-size: var(--text-sm); background: var(--surface-1); }
+  .prov { display: grid; gap: var(--space-2); margin-top: var(--space-2); }
+  .opt { display: grid; grid-template-columns: 18px 1fr auto; gap: var(--space-3); align-items: start; padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-md); cursor: pointer; }
+  .opt[aria-checked="true"] { border-color: var(--text-2); background: var(--surface-1); }
+  .radio { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--line-input); margin-top: 2px; }
+  .opt[aria-checked="true"] .radio { border: 5px solid var(--text); }
+  .opt b { font-weight: 600; font-size: var(--text-sm); display: block; }
+  .opt small { color: var(--text-3); font-size: var(--text-xs); display: block; margin-top: 2px; }
+  .price { text-align: right; font-variant-numeric: tabular-nums; font-size: var(--text-sm); font-weight: 600; }
+  .price small { font-weight: 400; }
+  .badge { font-size: 10px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding: 2px 6px; border-radius: var(--radius-xs); background: var(--surface-3); color: var(--text-2); margin-left: 6px; vertical-align: 1px; }
+  .note { font-size: var(--text-2xs); color: var(--text-3); margin-top: var(--space-2); }
+  .cardlist { display: none; }
+  .mb { display: none !important; }
+  @media (max-width: 1100px) { .main { grid-template-columns: 1fr; overflow: auto; } .side { border-left: 0; border-top: 1px solid var(--line); } }
+  @media (max-width: 720px) {
+    .app { grid-template-columns: 1fr; height: auto; overflow: visible; } .rail { display: none; } .work { height: auto; }
+    .topbar .search { display: none; }
+    .content { padding: var(--space-5) var(--space-4); }
+    h1 { font-size: var(--text-2xl); } .kpis { gap: var(--space-4); font-size: var(--text-xs); flex-wrap: wrap; }
+    .filters { flex-wrap: nowrap; overflow-x: auto; margin-right: calc(-1 * var(--space-4)); padding-bottom: 4px; }
+    .chip { height: 40px; padding: 0 var(--space-4); position: relative; }
+    .chip::after { content: ""; position: absolute; inset: -4px 0; } /* área táctil 48px */
+    .crumbs .faint, .side .note { display: none; }
+    table.lib { display: none; } .cardlist { display: grid; gap: var(--space-2); }
+    .mcard { display: grid; grid-template-columns: 1fr auto; gap: var(--space-2); padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-1); min-height: var(--hit-min); }
+    .mcard .t { font: 500 var(--text-md)/1.3 var(--font-display); }
+    .main { display: flex; flex-direction: column-reverse; }
+    .side { padding: var(--space-4); border-top: 0; border-bottom: 1px solid var(--line); }
+    .side .prov, .side .provh, .side .or, .side .field, .side .go { display: none; }
+    .drop { padding: var(--space-5) var(--space-4); display: grid; grid-template-columns: 44px 1fr; text-align: left; gap: var(--space-3); align-items: center; }
+    .drop .ic { margin: 0; } .drop .btn { display: none; }
+    .side h2 { display: none; }
+    .dk { display: none !important; } .mb { display: block !important; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="g-fal" viewBox="0 0 12 12"><path d="M1 3 3 1l3 3 3-3 2 2-3 3 3 3-2 2-3-3-3 3-2-2 3-3z"/></symbol>
+  <symbol id="g-arg" viewBox="0 0 12 12"><path d="M6 .8 11.6 11H.4z"/></symbol>
+  <symbol id="g-evi" viewBox="0 0 12 12"><rect x="1.2" y="1.2" width="9.6" height="9.6" rx="1"/></symbol>
+  <symbol id="g-tac" viewBox="0 0 12 12"><path d="M6 .3 11.7 6 6 11.7.3 6z"/></symbol>
+  <symbol id="a-yes" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5.4"/></symbol>
+  <symbol id="a-dodge" viewBox="0 0 12 12"><path fill-rule="evenodd" d="M6 .6a5.4 5.4 0 1 1 0 10.8A5.4 5.4 0 0 1 6 .6zm0 2.2a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z"/></symbol>
+  <symbol id="a-other" viewBox="0 0 12 12"><path fill-rule="evenodd" d="M6 .6a5.4 5.4 0 1 1 0 10.8A5.4 5.4 0 0 1 6 .6zm0 1.8v7.2a3.6 3.6 0 0 0 0-7.2z"/></symbol>
+  <symbol id="a-q" viewBox="0 0 12 12"><path d="M6 .6a5.4 5.4 0 0 1 2.2 10.3L11 11.6 9.9 9.1A5.4 5.4 0 1 1 6 .6z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M11 6 5 12l6 6M19 6l-6 6 6 6"/></symbol>
+  <symbol id="i-fwd" viewBox="0 0 24 24"><path d="m13 6 6 6-6 6M5 6l6 6-6 6"/></symbol>
+  <symbol id="i-lib" viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16.5 4.5l3.8 1-3.9 14.6-3.8-1"/></symbol>
+  <symbol id="i-an" viewBox="0 0 24 24"><path d="M3 6h18M3 12h12M3 18h7M18 15v6M15 18h6"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-set" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="i-cc" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 10.5a2 2 0 1 0 0 3M17 10.5a2 2 0 1 0 0 3"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-rec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7l-3 7a3.5 3.5 0 0 0 6 0zM19 7l-3 7a3.5 3.5 0 0 0 6 0zM8 21h8"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></symbol>
+  <symbol id="scene" viewBox="0 0 1600 900">
+    <defs>
+      <radialGradient id="sp1" cx="0.28" cy="0.15" r="0.6"><stop offset="0" stop-color="#3a352c"/><stop offset="1" stop-color="#0b0b0c" stop-opacity="0"/></radialGradient>
+      <radialGradient id="sp2" cx="0.72" cy="0.15" r="0.6"><stop offset="0" stop-color="#2c3036"/><stop offset="1" stop-color="#0b0b0c" stop-opacity="0"/></radialGradient>
+      <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151413"/><stop offset="1" stop-color="#0a0a0a"/></linearGradient>
+      <linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2722"/><stop offset="1" stop-color="#141311"/></linearGradient>
+    </defs>
+    <rect width="1600" height="900" fill="#0c0c0d"/>
+    <rect width="1600" height="900" fill="url(#sp1)"/><rect width="1600" height="900" fill="url(#sp2)"/>
+    <rect y="640" width="1600" height="260" fill="url(#fl)"/>
+    <rect x="560" y="120" width="480" height="270" rx="6" fill="#121214" stroke="#26262a"/>
+    <text x="800" y="245" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="44" fill="#6d675d">¿Resucitó Jesús?</text>
+    <text x="800" y="290" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" letter-spacing="4" fill="#4b4741">DEBATE PÚBLICO</text>
+    <g fill="#1d1b18"><circle cx="420" cy="380" r="62"/><path d="M300 640c0-120 50-190 120-190s120 70 120 190z"/></g>
+    <rect x="330" y="560" width="180" height="200" rx="4" fill="url(#bd)"/><rect x="330" y="560" width="180" height="10" fill="#3a352d"/>
+    <g fill="#191b1e"><circle cx="1180" cy="392" r="58"/><path d="M1068 640c0-112 46-178 112-178s112 66 112 178z"/></g>
+    <rect x="1090" y="560" width="180" height="200" rx="4" fill="url(#bd)"/><rect x="1090" y="560" width="180" height="10" fill="#33363a"/>
+    <rect x="420" y="372" width="0" height="0"/>
+  </symbol>
+</svg>
+
+<div class="app">
+  <nav class="rail" aria-label="Principal">
+    <div class="logo">λ</div>
+    <a href="#" aria-current="page" title="Biblioteca (G B)"><svg class="i"><use href="#i-lib"/></svg></a>
+    <a href="2-analisis.html" title="Análisis (G A)"><svg class="i"><use href="#i-an"/></svg></a>
+    <a href="3-entrenamiento.html" title="Entrenamiento (G E)"><svg class="i"><use href="#i-mic"/></svg></a>
+    <div class="spacer"></div>
+    <a href="#" title="Proveedores y ajustes (G ,)"><svg class="i"><use href="#i-set"/></svg></a>
+  </nav>
+  <div class="work">
+    <header class="topbar">
+      <div class="crumbs grow"><strong style="font-size:var(--text-lg)">Logos</strong><span class="faint">· análisis de debates, en tu equipo</span></div>
+      <span class="status" style="display:inline-flex;align-items:center;gap:6px;font-size:var(--text-xs);color:var(--text-2);padding:0 8px;height:26px;border:1px solid var(--line);border-radius:999px"><svg class="i" style="width:13px;height:13px"><use href="#i-lock"/></svg>Nada sale de tu Mac</span>
+      <div class="search"><svg class="i"><use href="#i-search"/></svg><span class="grow">Buscar debates, falacias, frases…</span><kbd>⌘K</kbd></div>
+    </header>
+    <div class="main">
+      <section class="content">
+        <h1>Biblioteca <em>· 6 debates</em></h1>
+        <div class="kpis"><span><b>9 h 42 min</b> analizadas</span><span><b>212</b> momentos marcados</span><span><b>3</b> prácticas tuyas</span></div>
+        <div class="filters" role="group" aria-label="Filtrar por cosmovisión">
+          <button class="chip on">Todos</button>
+          <button class="chip">Cristianismo · ateísmo</button>
+          <button class="chip">Judaísmo</button>
+          <button class="chip">Gnosticismo</button>
+          <button class="chip">Agnosticismo</button>
+          <button class="chip">Mis prácticas</button>
+          <span class="grow"></span>
+          <span class="faint" style="font-size:var(--text-xs)">Ordenar: recientes</span>
+        </div>
+        <table class="lib">
+          <thead><tr><th>Debate</th><th>Duración</th><th>Estado</th><th>Hallazgos</th><th>Fecha</th></tr></thead>
+          <tbody>
+            <tr class="sel">
+              <td><div class="t">¿Resucitó Jesús?</div><div class="who"><span class="spk"><i class="mono-av" style="width:18px;height:18px;font-size:10px">A</i></span>Arriaga <span>vs</span><span class="spk s2"><i class="mono-av" style="width:18px;height:18px;font-size:10px">B</i></span>Benavente · cristianismo · ateísmo</div></td>
+              <td class="tnum">1:42:18</td>
+              <td><span class="row" style="gap:6px;color:var(--ok)"><svg class="i" style="width:14px;height:14px"><use href="#i-check"/></svg>Listo</span></td>
+              <td><div class="counts"><span class="mk"><svg class="g"><use href="#g-arg"/></svg>14</span><span class="mk fal"><svg class="g"><use href="#g-fal"/></svg>11</span><span class="mk evi"><svg class="g"><use href="#g-evi"/></svg>9</span><span class="mk tac"><svg class="g"><use href="#g-tac"/></svg>9</span></div></td>
+              <td class="faint">12 nov</td>
+            </tr>
+            <tr>
+              <td><div class="t">¿Es Jesús el Mesías de Israel?</div><div class="who"><span class="spk"><i class="mono-av" style="width:18px;height:18px;font-size:10px">A</i></span>Arriaga <span>vs</span><span class="spk s4"><i class="mono-av" style="width:18px;height:18px;font-size:10px">T</i></span>Toledano · cristianismo · judaísmo</div></td>
+              <td class="tnum">1:58:40</td>
+              <td><span class="row" style="gap:6px;color:var(--ok)"><svg class="i" style="width:14px;height:14px"><use href="#i-check"/></svg>Listo</span></td>
+              <td><div class="counts"><span class="mk"><svg class="g"><use href="#g-arg"/></svg>19</span><span class="mk fal"><svg class="g"><use href="#g-fal"/></svg>6</span><span class="mk evi"><svg class="g"><use href="#g-evi"/></svg>15</span><span class="mk tac"><svg class="g"><use href="#g-tac"/></svg>7</span></div></td>
+              <td class="faint">8 nov</td>
+            </tr>
+            <tr>
+              <td><div class="t">El Evangelio de Tomás y el Jesús histórico</div><div class="who"><span class="spk s3"><i class="mono-av" style="width:18px;height:18px;font-size:10px">B</i></span>Benítez <span>vs</span><span class="spk s2"><i class="mono-av" style="width:18px;height:18px;font-size:10px">S</i></span>Salazar · cristianismo · gnosticismo</div></td>
+              <td class="tnum">1:21:05</td>
+              <td><div class="st"><span class="row"><span style="color:var(--text)">Separando voces</span><span class="grow"></span><span class="tnum">68 %</span></span><div class="steps" aria-label="Paso 3 de 5"><i class="done"></i><i class="done"></i><i class="run" style="--p:68%"></i><i></i><i></i></div><span class="faint">quedan ~9 min · paso 3 de 5</span></div></td>
+              <td class="faint">—</td>
+              <td class="faint">hoy</td>
+            </tr>
+            <tr>
+              <td><div class="t">¿Puede la razón llevar a Dios?</div><div class="who">Ortega vs Valdivia · cristianismo · agnosticismo</div></td>
+              <td class="tnum">2:04:12</td>
+              <td><span class="faint">En cola · 2.º</span></td>
+              <td class="faint">—</td>
+              <td class="faint">hoy</td>
+            </tr>
+            <tr>
+              <td><div class="t">El problema del mal</div><div class="who">Quispe vs Lindqvist · cristianismo · ateísmo</div></td>
+              <td class="tnum">1:33:50</td>
+              <td><div class="st"><span style="color:var(--danger);font-weight:600">No se pudo extraer el audio</span><span class="faint">El archivo no tiene pista de sonido.</span><span><button class="btn" style="height:26px">Elegir otro archivo</button></span></div></td>
+              <td class="faint">—</td>
+              <td class="faint">ayer</td>
+            </tr>
+            <tr>
+              <td><div class="t">Práctica · La tumba vacía en 90 s</div><div class="who"><span class="spk s4"><i class="mono-av" style="width:18px;height:18px;font-size:10px">H</i></span>Tú · entrenamiento</div></td>
+              <td class="tnum">0:01:31</td>
+              <td><span class="row" style="gap:6px;color:var(--ok)"><svg class="i" style="width:14px;height:14px"><use href="#i-check"/></svg>Listo</span></td>
+              <td><div class="counts"><span class="mk"><svg class="g"><use href="#g-arg"/></svg>2</span><span class="mk fal"><svg class="g"><use href="#g-fal"/></svg>1</span><span class="mk evi"><svg class="g"><use href="#g-evi"/></svg>1</span><span class="mk tac"><svg class="g"><use href="#g-tac"/></svg>0</span></div></td>
+              <td class="faint">10 nov</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="cardlist">
+          <a class="mcard" href="2-analisis.html" style="text-decoration:none;color:inherit"><div><div class="t">¿Resucitó Jesús?</div><div class="faint" style="font-size:var(--text-xs);margin-top:4px">Arriaga vs Benavente · 1:42:18</div><div class="counts" style="margin-top:8px"><span class="mk"><svg class="g"><use href="#g-arg"/></svg>14</span><span class="mk fal"><svg class="g"><use href="#g-fal"/></svg>11</span><span class="mk evi"><svg class="g"><use href="#g-evi"/></svg>9</span><span class="mk tac"><svg class="g"><use href="#g-tac"/></svg>9</span></div></div><svg class="i" style="color:var(--text-3);align-self:center"><use href="#i-chev"/></svg></a>
+          <div class="mcard"><div><div class="t">El Evangelio de Tomás y el Jesús histórico</div><div class="st" style="margin-top:8px"><span class="row"><span style="color:var(--text)">Separando voces</span><span class="grow"></span><span class="tnum">68 %</span></span><div class="steps"><i class="done"></i><i class="done"></i><i class="run" style="--p:68%"></i><i></i><i></i></div><span class="faint">quedan ~9 min · paso 3 de 5</span></div></div></div>
+          <div class="mcard"><div><div class="t">El problema del mal</div><div style="color:var(--danger);font-size:var(--text-xs);margin-top:6px;font-weight:600">No se pudo extraer el audio</div><div class="faint" style="font-size:var(--text-xs)">El archivo no tiene pista de sonido.</div></div><button class="btn" style="height:var(--hit-min);align-self:center">Elegir otro</button></div>
+          <a class="mcard" href="#" style="text-decoration:none;color:inherit"><div><div class="t">¿Es Jesús el Mesías de Israel?</div><div class="faint" style="font-size:var(--text-xs);margin-top:4px">Arriaga vs Toledano · 1:58:40</div></div><svg class="i" style="color:var(--text-3);align-self:center"><use href="#i-chev"/></svg></a>
+        </div>
+      </section>
+      <aside class="side" aria-label="Nuevo análisis">
+        <h2>Nuevo análisis</h2>
+        <div class="drop" role="button" tabindex="0" aria-label="Elegir video o arrastrarlo aquí">
+          <div class="ic"><svg class="i" style="width:20px;height:20px"><use href="#i-up"/></svg></div>
+          <div><strong class="dk">Arrastra un video de debate</strong><strong class="mb">Elegir un video de debate</strong><div class="faint">MP4, MOV, MKV o WebM · hasta 4 h<span class="dk"> · o pulsa <kbd>U</kbd></span></div></div>
+          <div style="margin-top:var(--space-4)"><button class="btn">Elegir archivo</button></div>
+        </div>
+        <div class="or">o pega un enlace</div>
+        <div class="field"><span class="grow">https://…</span><kbd>⌘V</kbd></div>
+        <div class="provh section-h" style="margin-top:var(--space-6)"><span class="caps">Quién analiza</span><a class="faint" href="#" style="font-size:var(--text-xs)">Ajustes</a></div>
+        <div class="prov" role="radiogroup" aria-label="Proveedor de IA">
+          <div class="opt" role="radio" aria-checked="true" tabindex="0"><span class="radio"></span><div><b>Local · Ollama <span class="badge">privado</span></b><small>qwen2.5 14B en tu Mac · ~22 min para 1:40 h</small></div><div class="price">US$0<small class="faint"><br>gratis</small></div></div>
+          <div class="opt" role="radio" aria-checked="false" tabindex="-1"><span class="radio"></span><div><b>API en la nube · tu clave</b><small>Más rápido · el texto sale de tu equipo; el video no</small></div><div class="price">≈ US$0,40<small class="faint"><br>estimado</small></div></div>
+          <div class="opt" role="radio" aria-checked="false" tabindex="-1"><span class="radio"></span><div><b>Solo medir, sin IA</b><small>Transcripción, voces y señales no verbales</small></div><div class="price">US$0<small class="faint"><br>~9 min</small></div></div>
+        </div>
+        <p class="note">Estimado con ~24 000 palabras de transcripción y la tarifa que configuraste. Cifras del mockup: de ejemplo.</p>
+        <button class="btn primary lg go" style="width:100%;justify-content:center;margin-top:var(--space-4)">Analizar <kbd>⌘↵</kbd></button>
+      </aside>
+    </div>
+  </div>
+</div>
+</body>
+</html>

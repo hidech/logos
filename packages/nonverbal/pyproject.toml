@@ -1,0 +1,27 @@
+[project]
+name = "logos-nonverbal"
+version = "0.1.0"
+description = "Señales no verbales medidas (sin LLM) a partir de frames de videos de debate"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mediapipe>=0.10.14",
+    "numpy>=1.24",
+    "opencv-python-headless>=4.8",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+logos-nonverbal = "logos_nonverbal.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["logos_nonverbal"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

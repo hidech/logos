@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logos · Entrenamiento</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="logos.css">
+<style>
+  .work { display: grid; grid-template-rows: 52px 1fr; height: 100vh; min-width: 0; }
+  .main { display: grid; grid-template-columns: 320px minmax(0,1fr) 360px; min-height: 0; overflow: hidden; }
+  .brief { border-right: 1px solid var(--line); padding: var(--space-5); overflow: auto; display: flex; flex-direction: column; gap: var(--space-4); }
+  .brief h1 { font: 400 var(--text-2xl)/1.15 var(--font-display); margin: var(--space-1) 0 0; letter-spacing: -0.01em; }
+  .objection { border-left: 2px solid var(--spk-2); padding: var(--space-1) 0 var(--space-1) var(--space-3); font: italic 400 var(--text-md)/1.45 var(--font-display); color: var(--text); }
+  .rubric { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+  .rubric li { display: grid; grid-template-columns: 20px 1fr; gap: var(--space-2); font-size: var(--text-sm); color: var(--text-2); align-items: start; }
+  .rubric .ok { color: var(--ok); } .rubric .no { color: var(--danger); } .rubric .mid { color: var(--warn); }
+  .rubric li small { display: block; color: var(--text-3); font-size: var(--text-xs); }
+  .timer { font: 300 var(--text-4xl)/1 var(--font-sans); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+  .timer small { font-size: var(--text-md); color: var(--text-3); font-weight: 400; letter-spacing: 0; }
+  .center { padding: var(--space-4); overflow: auto; display: grid; gap: var(--space-3); align-content: start; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+  .pane .lbl { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-xs); color: var(--text-2); margin-bottom: var(--space-2); }
+  .cam { position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 20%, #2a2620 0%, #0b0b0c 70%); }
+  .cam svg { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); height: 82%; }
+  .rec { position: absolute; top: var(--space-2); right: var(--space-2); display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: var(--radius-full); background: rgba(7,7,8,.7); color: #EEEAE1; font-size: var(--text-2xs); }
+  .cmp { background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--radius-md); }
+  .cmp .tl-body { grid-template-columns: 110px 1fr; }
+  .mine p { margin: 0; font-size: var(--text-sm); line-height: var(--leading-read); color: var(--text-2); }
+  .filler { text-decoration: underline; text-decoration-color: var(--warn); text-decoration-thickness: 2px; text-underline-offset: 3px; color: var(--text); }
+  .steps4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); }
+  .steps4 > div { padding: var(--space-3); border-radius: var(--radius-sm); background: var(--surface-2); }
+  .steps4 p { margin: 6px 0 0; font-size: var(--text-xs); color: var(--text); }
+  .steps4 p.faint { margin-top: 2px; color: var(--text-3); }
+  .side { border-left: 1px solid var(--line); padding: var(--space-4); overflow: auto; }
+  .metrics { display: grid; gap: 0; }
+  .metric { display: grid; grid-template-columns: 1fr auto auto; gap: var(--space-3); align-items: baseline; padding: var(--space-3) 0; border-bottom: 1px solid var(--line); }
+  .metric .n { font: 500 var(--text-xl)/1 var(--font-sans); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  .metric .n small { font-size: var(--text-xs); color: var(--text-3); font-weight: 400; margin-left: 2px; }
+  .metric .ref { font-size: var(--text-xs); color: var(--text-3); font-variant-numeric: tabular-nums; text-align: right; min-width: 64px; }
+  .metric .k { font-size: var(--text-sm); color: var(--text-2); }
+  .metric .k small { display: block; font-size: var(--text-2xs); color: var(--text-3); }
+  .trend { display: flex; align-items: end; gap: 3px; height: 28px; }
+  .trend i { width: 10px; border-radius: 2px 2px 0 0; background: var(--surface-3); }
+  .trend i:last-child { background: var(--text-2); }
+  .mrec { display: none; }
+  @media (max-width: 1100px) { .main { grid-template-columns: 1fr; overflow: auto; } .brief, .side { border: 0; border-bottom: 1px solid var(--line); } }
+  @media (max-width: 720px) {
+    .app { grid-template-columns: 1fr; height: auto; overflow: visible; } .rail { display: none; } .work { height: auto; }
+    .topbar .btn:not(.icon), .topbar .faint { display: none; }
+    .pair { grid-template-columns: 1fr; }
+    .pane.ref { display: none; }
+    .brief { padding: var(--space-4); gap: var(--space-3); }
+    .brief .hide-m { display: none; }
+    .center { padding: var(--space-3) var(--space-4); }
+    .cmp .tl-body { grid-template-columns: 70px 1fr; }
+    .recbar .btn { height: var(--hit-min); flex: 1; justify-content: center; }
+    .recbar .btn.icon { flex: none; width: var(--hit-min); }
+    .recbar .hint, .crumbs > a, .crumbs > svg { display: none; }
+    .topbar { min-width: 0; }
+    .crumbs { overflow: hidden; }
+    .steps4 { grid-template-columns: 1fr 1fr; }
+    .metric .n { font-size: var(--text-lg); }
+    .mrec { display: block; position: fixed; left: 0; right: 0; bottom: 0; padding: var(--space-3) var(--space-4); background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); border-top: 1px solid var(--line); z-index: var(--z-sticky); }
+    .mrec .btn { width: 100%; height: var(--hit-min); justify-content: center; font-size: var(--text-md); }
+    .side { padding-bottom: 96px; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="g-fal" viewBox="0 0 12 12"><path d="M1 3 3 1l3 3 3-3 2 2-3 3 3 3-2 2-3-3-3 3-2-2 3-3z"/></symbol>
+  <symbol id="g-arg" viewBox="0 0 12 12"><path d="M6 .8 11.6 11H.4z"/></symbol>
+  <symbol id="g-evi" viewBox="0 0 12 12"><rect x="1.2" y="1.2" width="9.6" height="9.6" rx="1"/></symbol>
+  <symbol id="g-tac" viewBox="0 0 12 12"><path d="M6 .3 11.7 6 6 11.7.3 6z"/></symbol>
+  <symbol id="a-yes" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5.4"/></symbol>
+  <symbol id="a-dodge" viewBox="0 0 12 12"><path fill-rule="evenodd" d="M6 .6a5.4 5.4 0 1 1 0 10.8A5.4 5.4 0 0 1 6 .6zm0 2.2a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z"/></symbol>
+  <symbol id="a-other" viewBox="0 0 12 12"><path fill-rule="evenodd" d="M6 .6a5.4 5.4 0 1 1 0 10.8A5.4 5.4 0 0 1 6 .6zm0 1.8v7.2a3.6 3.6 0 0 0 0-7.2z"/></symbol>
+  <symbol id="a-q" viewBox="0 0 12 12"><path d="M6 .6a5.4 5.4 0 0 1 2.2 10.3L11 11.6 9.9 9.1A5.4 5.4 0 1 1 6 .6z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M11 6 5 12l6 6M19 6l-6 6 6 6"/></symbol>
+  <symbol id="i-fwd" viewBox="0 0 24 24"><path d="m13 6 6 6-6 6M5 6l6 6-6 6"/></symbol>
+  <symbol id="i-lib" viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16.5 4.5l3.8 1-3.9 14.6-3.8-1"/></symbol>
+  <symbol id="i-an" viewBox="0 0 24 24"><path d="M3 6h18M3 12h12M3 18h7M18 15v6M15 18h6"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-set" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="i-cc" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 10.5a2 2 0 1 0 0 3M17 10.5a2 2 0 1 0 0 3"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-rec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7l-3 7a3.5 3.5 0 0 0 6 0zM19 7l-3 7a3.5 3.5 0 0 0 6 0zM8 21h8"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></symbol>
+  <symbol id="scene" viewBox="0 0 1600 900">
+    <defs>
+      <radialGradient id="sp1" cx="0.28" cy="0.15" r="0.6"><stop offset="0" stop-color="#3a352c"/><stop offset="1" stop-color="#0b0b0c" stop-opacity="0"/></radialGradient>
+      <radialGradient id="sp2" cx="0.72" cy="0.15" r="0.6"><stop offset="0" stop-color="#2c3036"/><stop offset="1" stop-color="#0b0b0c" stop-opacity="0"/></radialGradient>
+      <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151413"/><stop offset="1" stop-color="#0a0a0a"/></linearGradient>
+      <linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2722"/><stop offset="1" stop-color="#141311"/></linearGradient>
+    </defs>
+    <rect width="1600" height="900" fill="#0c0c0d"/>
+    <rect width="1600" height="900" fill="url(#sp1)"/><rect width="1600" height="900" fill="url(#sp2)"/>
+    <rect y="640" width="1600" height="260" fill="url(#fl)"/>
+    <rect x="560" y="120" width="480" height="270" rx="6" fill="#121214" stroke="#26262a"/>
+    <text x="800" y="245" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="44" fill="#6d675d">¿Resucitó Jesús?</text>
+    <text x="800" y="290" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" letter-spacing="4" fill="#4b4741">DEBATE PÚBLICO</text>
+    <g fill="#1d1b18"><circle cx="420" cy="380" r="62"/><path d="M300 640c0-120 50-190 120-190s120 70 120 190z"/></g>
+    <rect x="330" y="560" width="180" height="200" rx="4" fill="url(#bd)"/><rect x="330" y="560" width="180" height="10" fill="#3a352d"/>
+    <g fill="#191b1e"><circle cx="1180" cy="392" r="58"/><path d="M1068 640c0-112 46-178 112-178s112 66 112 178z"/></g>
+    <rect x="1090" y="560" width="180" height="200" rx="4" fill="url(#bd)"/><rect x="1090" y="560" width="180" height="10" fill="#33363a"/>
+    <rect x="420" y="372" width="0" height="0"/>
+  </symbol>
+</svg>
+
+<div class="app">
+  <nav class="rail" aria-label="Principal">
+    <div class="logo">λ</div>
+    <a href="1-biblioteca.html" title="Biblioteca (G B)"><svg class="i"><use href="#i-lib"/></svg></a>
+    <a href="2-analisis.html" title="Análisis (G A)"><svg class="i"><use href="#i-an"/></svg></a>
+    <a href="#" aria-current="page" title="Entrenamiento (G E)"><svg class="i"><use href="#i-mic"/></svg></a>
+    <div class="spacer"></div>
+    <a href="#" title="Proveedores y ajustes (G ,)"><svg class="i"><use href="#i-set"/></svg></a>
+  </nav>
+  <div class="work">
+    <header class="topbar">
+      <div class="crumbs grow"><a href="#">Entrenamiento</a><svg class="i" style="width:14px"><use href="#i-chev"/></svg><strong>¿Por qué morirían por una mentira?</strong><span class="faint">· intento 3 de 3</span></div>
+      <button class="btn ghost">Ver intentos anteriores</button>
+      <button class="btn primary"><svg class="i" style="color:var(--danger)"><use href="#i-rec"/></svg>Grabar otra vez <kbd>R</kbd></button>
+    </header>
+    <div class="main">
+      <!-- CONSIGNA -->
+      <aside class="brief">
+        <div>
+          <span class="caps">Ejercicio · de la lección 2</span>
+          <h1>Responde a la objeción en 90 segundos</h1>
+        </div>
+        <div>
+          <div class="row" style="margin-bottom:var(--space-2);font-size:var(--text-xs);color:var(--text-3)"><span class="spk s2"><i class="mono-av" style="width:18px;height:18px;font-size:10px">B</i></span>Objeción (versión steelman)</div>
+          <div class="objection">«La disposición a morir muestra convicción, no exactitud histórica.»</div>
+        </div>
+        <div>
+          <div class="caps" style="margin-bottom:var(--space-2)">Lo que se evalúa</div>
+          <ul class="rubric">
+            <li><svg class="i ok"><use href="#i-check"/></svg><span>Reformulas la objeción con justicia antes de responder<small>“Si entiendo bien, tu punto es…” · 0:04</small></span></li>
+            <li><svg class="i ok"><use href="#i-check"/></svg><span>Das al menos una evidencia concreta<small>■ Fuentes tempranas (1 Cor 15) · 0:31</small></span></li>
+            <li><svg class="i mid"><use href="#i-dots"/></svg><span>Distingues sinceridad de testigo directo<small>Lo insinúas, no lo dices · 0:52</small></span></li>
+            <li><svg class="i no"><use href="#i-x"/></svg><span>Sin falacias<small>✕ Posible apelación a la mayoría · confianza baja 0,38</small></span></li>
+          </ul>
+          <p class="faint" style="font-size:var(--text-2xs);margin:var(--space-2) 0 0">Los checks son juicio del modelo, no medición.</p>
+        </div>
+        <div class="hide-m" style="margin-top:auto">
+          <div class="caps" style="margin-bottom:var(--space-2)">Tiempo usado</div>
+          <div class="timer">1:21<small> / 1:30</small></div>
+        </div>
+      </aside>
+
+      <!-- COMPARACIÓN -->
+      <section class="center">
+        <div class="pair">
+          <div class="pane">
+            <div class="lbl"><span class="spk s4"><i class="mono-av">H</i></span><b style="color:var(--text);font-weight:600">Tú</b><span class="faint">· intento 3</span><span class="grow"></span><span class="mono tnum">0:52 / 1:21</span></div>
+            <div class="player"><div class="frame" data-theme="dark"><div class="cam"><svg viewBox="0 0 200 170"><circle cx="100" cy="58" r="34" fill="#25221d"/><path d="M28 170c0-52 32-80 72-80s72 28 72 80z" fill="#1f1c18"/></svg></div>
+              <span class="rec"><svg class="i" style="width:10px;height:10px;color:var(--text-3)"><use href="#i-rec"/></svg>Revisión</span>
+              <div class="caption" style="font-size:var(--text-sm)"><span>…y <u class="filler" style="color:#F4F1EA">o sea</u>, ellos decían haberlo visto, no que se lo contaron.</span></div></div></div>
+          </div>
+          <div class="pane ref">
+            <div class="lbl"><span class="spk"><i class="mono-av">A</i></span><b style="color:var(--text);font-weight:600">Referencia</b><span class="faint">· Arriaga, 44:31</span><span class="grow"></span><span class="mono tnum">0:39 / 0:39</span></div>
+            <div class="player"><div class="frame" data-theme="dark"><svg class="scene" preserveAspectRatio="xMidYMid slice" style="transform:scale(1.9);transform-origin:26% 58%"><use href="#scene"/></svg>
+              <div class="caption" style="font-size:var(--text-sm)"><span>Nadie muere por lo que sabe que inventó.</span></div></div></div>
+          </div>
+        </div>
+        <div class="row recbar"><button class="btn icon" aria-label="Reproducir ambos (espacio)"><svg class="i"><use href="#i-play"/></svg></button><button class="btn">Sincronizar por idea</button><button class="btn ghost">Solo audio</button><span class="grow"></span><span class="faint hint" style="font-size:var(--text-xs)">Comparar no es copiar: es ver el ritmo y la estructura.</span></div>
+
+        <div class="cmp">
+          <div class="tl-head"><span class="caps">Estructura comparada</span><span class="grow"></span><span class="faint" style="font-size:var(--text-2xs)">medido · alineado por segundo</span></div>
+          <div class="tl-body">
+            <div class="tl-labels">
+              <div class="ruler"></div>
+              <div class="spk s4"><i class="mono-av">H</i>Tú</div>
+              <div class="sub">Muletillas</div>
+              <div class="spk"><i class="mono-av">A</i>Referencia</div>
+              <div class="sub" title="Pausas de más de 1 s">Pausas</div>
+            </div>
+            <div class="tl-tracks" id="ct">
+              <div class="ruler" id="cr"></div>
+              <div class="spk s4" id="cH"></div>
+              <div class="sub" id="cF"></div>
+              <div class="spk" id="cA"></div>
+              <div class="sub" id="cP"></div>
+              <div class="playhead" style="left:57.8%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-h" style="margin:0 0 var(--space-3)"><span class="caps">Cómo se armó cada respuesta</span><span class="faint" style="font-size:var(--text-2xs)">juicio del modelo</span></div>
+          <div class="steps4">
+            <div><span class="caps">1 · Concede</span><p>Tú 0:00–0:09</p><p class="faint">Ref. 0:00–0:06</p></div>
+            <div><span class="caps">2 · Distingue</span><p style="color:var(--warn)">Tú: implícito</p><p class="faint">Ref. 0:06–0:22</p></div>
+            <div><span class="caps">3 · Evidencia</span><p>Tú 0:31–0:48</p><p class="faint">Ref. 0:22–0:35</p></div>
+            <div><span class="caps">4 · Cierre</span><p style="color:var(--danger)">Tú: “la mayoría”</p><p class="faint">Ref. pregunta abierta</p></div>
+          </div>
+        </div>
+
+        <div class="card mine">
+          <div class="section-h" style="margin:0 0 var(--space-2)"><span class="caps">Tu transcripción</span><span class="faint" style="font-size:var(--text-2xs)"><u class="filler">subrayado</u> = muletilla (medida)</span></div>
+          <p>Si entiendo bien, tu punto es que morir por algo muestra convicción, no que sea verdad. <span class="filler">Este</span>, estoy de acuerdo con eso en general. <span class="hl mk evi">Pero en 1 Corintios 15 tenemos una lista muy temprana de testigos</span>, <span class="filler">o sea</span>, ellos decían haberlo visto, no que se lo contaron. <span class="hl wavy mk fal">Y la mayoría de historiadores lo acepta</span>, <span class="filler">entonces</span>…</p>
+        </div>
+      </section>
+
+      <!-- MÉTRICAS -->
+      <aside class="side">
+        <div class="section-h"><span class="caps">Medido</span><span class="faint" style="font-size:var(--text-2xs)">tú · <span>ref.</span> · últimos 3</span></div>
+        <div class="metrics">
+          <div class="metric"><div class="k">Ritmo<small>palabras por minuto</small></div><div class="n">171</div><div class="ref">148<br><span class="trend" style="height:20px;display:inline-flex"><i style="height:14px"></i><i style="height:18px"></i><i style="height:20px"></i></span></div></div>
+          <div class="metric"><div class="k">Muletillas<small>este · o sea · entonces</small></div><div class="n" style="color:var(--warn)">7</div><div class="ref">1<br><span class="trend" style="height:20px;display:inline-flex"><i style="height:20px"></i><i style="height:15px"></i><i style="height:12px"></i></span></div></div>
+          <div class="metric"><div class="k">Pausas de más de 1 s<small>para que la idea respire</small></div><div class="n">1</div><div class="ref">4</div></div>
+          <div class="metric"><div class="k">Mirada a cámara<small>% del tiempo · rostro detectado</small></div><div class="n">62<small>%</small></div><div class="ref">—</div></div>
+          <div class="metric"><div class="k">Energía de movimiento<small>sobre tu media habitual</small></div><div class="n">+12<small>%</small></div><div class="ref">+5 %</div></div>
+        </div>
+        <div class="section-h" style="margin-top:var(--space-6)"><span class="caps">Lo que ve el modelo</span></div>
+        <div class="nv observed"><span class="kind">◌ Observación del modelo</span><p>Respondes a la versión fuerte de la objeción, pero el cierre apela a la mayoría en vez de a tu evidencia.</p><div class="src">no es un hecho · basada en la transcripción</div></div>
+        <div class="nv observed" style="margin-top:var(--space-2)"><span class="kind">◌ Observación del modelo</span><p>Aceleras justo antes de citar la fuente; una pausa ahí le daría peso.</p><div class="src">no es un hecho · basada en “ritmo” y “pausas”</div></div>
+        <div class="card" style="margin-top:var(--space-4)"><span class="caps">Siguiente intento</span><p style="color:var(--text);font-size:var(--text-sm);margin-top:var(--space-2)">Cierra con la distinción testigo directo / creyente sincero, no con “la mayoría lo acepta”.</p></div>
+      </aside>
+    </div>
+  </div>
+</div>
+<nav class="mrec" aria-label="Grabar"><button class="btn primary"><svg class="i" style="color:var(--danger)"><use href="#i-rec"/></svg>Grabar otra vez</button></nav>
+<script>
+const D = 90, P = t => (t / D * 100).toFixed(2) + '%';
+const cr = document.getElementById('cr'); for (let s = 15; s < 90; s += 15) cr.insertAdjacentHTML('beforeend', `<span style="left:${P(s)}">0:${String(s%60).padStart(2,'0')}`.replace('0:00','1:00').replace('0:15','0:15') + '</span>');
+cr.innerHTML = [15,30,45,60,75].map(s => `<span style="left:${P(s)}">${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</span>`).join('');
+const seg = (id, a, b) => document.getElementById(id).insertAdjacentHTML('beforeend', `<span class="seg-b pat" style="left:${P(a)};width:${((b-a)/D*100).toFixed(2)}%"></span>`);
+const pin = (id, t, k, g) => document.getElementById(id).insertAdjacentHTML('beforeend', `<span class="pin mk ${k}" style="left:${P(t)}"><svg class="g"><use href="#${g}"/></svg></span>`);
+seg('cH', 0, 81); seg('cA', 0, 39);
+pin('cH', 4, '', 'g-arg'); pin('cH', 31, 'evi', 'g-evi'); pin('cH', 70, 'fal', 'g-fal');
+pin('cA', 6, '', 'g-arg'); pin('cA', 22, 'evi', 'g-evi'); pin('cA', 35, '', 'g-arg');
+for (const t of [9, 18, 27, 44, 52, 63, 74]) document.getElementById('cF').insertAdjacentHTML('beforeend', `<span title="muletilla" style="position:absolute;left:${P(t)};top:6px;bottom:6px;width:3px;border-radius:1px;background:var(--warn)"></span>`);
+for (const [a,b] of [[12,13.4],[24,25.6],[33,34.1],[37,38.5]]) document.getElementById('cP').insertAdjacentHTML('beforeend', `<span style="position:absolute;left:${P(a)};width:${((b-a)/D*100).toFixed(2)}%;top:8px;bottom:8px;border-radius:2px;background:var(--surface-3);box-shadow:inset 0 0 0 1px var(--line-strong)"></span>`);
+</script>
+</body>
+</html>
